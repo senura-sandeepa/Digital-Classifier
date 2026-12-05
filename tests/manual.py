@@ -94,12 +94,12 @@ mean_loss = np.sum(total_loss) / len(total_loss)
 print(mean_loss)
 
 y_one_hot = np.eye(10)[y[:32]]
-print(probabilities)
+# print(probabilities)
 print(y_one_hot)
 
 
 dZ2 = probabilities - y_one_hot
-# print(dZ2)
+print(dZ2.shape, "lllllllllll")
 
 dW2 = h.T @ dZ2 / 32
 
@@ -108,6 +108,8 @@ db2 = np.sum(dZ2, axis=0) / 32
 dh = dZ2 @ w2.T
 
 dZ1 = dh * (z1 > 0)
+print("/////////////////////////////")
+print(dZ1.shape)
 
 dW1 = x1.T @ dZ1 / 32
 
